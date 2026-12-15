@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AIZA LASH — демо-админка в Telegram</title>
+  <meta name="description" content="Демонстрация админки мастера: заявки на запись, подтверждение, перенос, отпуск и закрытые дни.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#FBF7F2">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body class="admin-body">
+  <a class="skip-link" href="#adminMain">Перейти к содержанию</a>
+
+  <header class="admin-header">
+    <div class="container admin-header-inner">
+      <a class="admin-back" href="index.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        На сайт
+      </a>
+      <div class="admin-title-wrap">
+        <span class="admin-logo">AIZA LASH</span>
+        <span class="admin-badge">Демо</span>
+      </div>
+      <button class="btn btn-outline btn-sm" type="button" id="resetDemo">Сбросить демо</button>
+    </div>
+  </header>
+
+  <main id="adminMain" class="container admin-main">
+    <div class="admin-note">
+      <strong>Демо-режим.</strong> Данные хранятся только в вашем браузере и не отправляются в Telegram. Заявка с сайта появится здесь, во вкладке «Новые». В рабочей версии эти же кнопки будут приходить в настоящий Telegram-бот.
+    </div>
+
+    <div class="admin-grid">
+      <!-- Chat mock -->
+      <section class="chat" aria-label="Лента заявок">
+        <div class="chat-head">
+          <div class="chat-avatar" aria-hidden="true">
+            <svg viewBox="0 0 32 32"><path d="M4 20c6 2 14 1 22-6M7 24c5 1 11 0 17-4M17 25c4 0 8-1 11-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+          <div class="chat-head-text">
+            <span class="title-3">AIZA LASH · Бот</span>
+            <span class="caption-3">уведомления о записях</span>
+          </div>
+          <span class="chat-online">демо</span>
+        </div>
+
+        <div class="chat-tabs" role="tablist" aria-label="Фильтр заявок">
+          <button class="chat-tab is-active" type="button" role="tab" data-filter="all" aria-selected="true">Все <span class="tab-count" data-count="all">0</span></button>
+          <button class="chat-tab" type="button" role="tab" data-filter="pending" aria-selected="false">Новые <span class="tab-count" data-count="pending">0</span></button>
+          <button class="chat-tab" type="button" role="tab" data-filter="confirmed" aria-selected="false">Подтверждённые <span class="tab-count" data-count="confirmed">0</span></button>
+          <button class="chat-tab" type="button" role="tab" data-filter="declined" aria-selected="false">Отклонённые <span class="tab-count" data-count="declined">0</span></button>
+        </div>
+
+        <div class="chat-feed" id="chatFeed" aria-live="polite"></div>
+      </section>
+
+      <!-- Controls -->
+      <aside class="admin-side">
+        <section class="admin-panel stats-panel" aria-label="Сводка">
+          <h2 class="title-2">Сводка</h2>
+          <div class="stats-grid">
+            <div class="stat">
+              <span class="stat-value" id="statPending">0</span>
+              <span class="caption-3">новых заявок</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value" id="statConfirmed">0</span>
+              <span class="caption-3">подтверждено</span>
+            </div>
+            <div class="stat stat-wide">
+              <span class="stat-value stat-value-sm" id="statNext">—</span>
+              <span class="caption-3">ближайшая запись</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="admin-panel" aria-label="Режим отпуска">
+          <div class="panel-row">
+            <div>
+              <h2 class="title-2">Режим отпуска</h2>
+              <p class="caption-2" id="vacationText">Запись на сайте открыта</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="vacationToggle" aria-label="Режим отпуска">
+              <span class="switch-track" aria-hidden="true"></span>
+            </label>
+          </div>
+          <p class="caption-3 panel-hint">Когда отпуск включён, посетители сайта не могут выбрать дату и видят уведомление.</p>
+        </section>
+
+        <section class="admin-panel" aria-label="Закрытые дни">
+          <h2 class="title-2">Закрытые дни</h2>
+          <form class="close-date-form" id="closeDateForm">
+            <label class="caption-1" for="closeDateInput">Закрыть конкретную дату</label>
+            <div class="close-date-row">
+              <input class="input" type="date" id="closeDateInput" required>
+              <button class="btn btn-primary btn-sm" type="submit">Закрыть</button>
+            </div>
+          </form>
+          <ul class="closed-list" id="closedList"></ul>
+          <p class="caption-3 panel-hint">Воскресенья закрыты всегда. Закрытые дни недоступны для записи на сайте.</p>
+        </section>
+
+        <section class="admin-panel" aria-label="Как это работает">
+          <h2 class="title-2">Что дальше</h2>
+          <ul class="next-list">
+            <li>Подтверждённая запись занимает время в календаре сайта.</li>
+            <li>Отклонённая заявка освобождает слот.</li>
+            <li>В рабочей версии бот приходит в Telegram, а данные хранятся на сервере.</li>
+          </ul>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/admin.js"></script>
+</body>
+</html>
