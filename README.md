@@ -4,8 +4,8 @@
 
 ## Демо
 
-- Сайт: https://tleukhanov.github.io/aiza_lash_kokshe_example/
-- Демо-админка: https://tleukhanov.github.io/aiza_lash_kokshe_example/admin-demo.html
+- Сайт: https://tleukhanov.me/aiza_lash_kokshe_example/
+- Демо-админка: https://tleukhanov.me/aiza_lash_kokshe_example/admin-demo.html
 
 ## Что внутри
 

@@ -95,8 +95,8 @@
   font-size: 12px;
   line-height: 16px;
   font-weight: 600;
-  color: var(--ok);
-  background: rgba(63, 122, 90, 0.1);
+  color: #2E6247;
+  background: rgba(47, 98, 71, 0.1);
   padding: 2px 8px;
   border-radius: var(--radius-full);
 }
@@ -114,6 +114,7 @@
   background: var(--bg);
   border-radius: var(--radius-full);
   padding: 8px 12px;
+  min-height: 44px;
   font-size: 13px;
   line-height: 18px;
   font-weight: 500;
@@ -156,7 +157,7 @@
   max-width: 560px;
   transition: opacity 0.3s var(--ease);
 }
-.booking-msg.is-declined { opacity: 0.68; }
+.booking-msg.is-declined { background: var(--surface-2); }
 .msg-head {
   display: flex;
   align-items: center;
@@ -174,7 +175,7 @@
   white-space: nowrap;
 }
 .status-pending { background: var(--rose-tint); color: var(--rose-dark); }
-.status-confirmed { background: rgba(63, 122, 90, 0.12); color: var(--ok); }
+.status-confirmed { background: rgba(47, 98, 71, 0.12); color: #2E6247; }
 .status-declined { background: var(--surface-3); color: var(--muted); }
 
 .msg-fields { display: grid; gap: 8px; margin-bottom: 12px; }
@@ -198,7 +199,8 @@
   border: 1px solid var(--line);
   background: var(--surface);
   border-radius: var(--radius-full);
-  padding: 8px 12px;
+  padding: 10px 14px;
+  min-height: 44px;
   font-size: 13px;
   line-height: 18px;
   font-weight: 600;
@@ -274,11 +276,14 @@
 .panel-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .panel-hint { color: var(--muted); }
 
-.switch { position: relative; display: inline-block; width: 48px; height: 28px; flex-shrink: 0; }
+.switch { position: relative; display: inline-block; width: 48px; height: 44px; flex-shrink: 0; }
 .switch input { position: absolute; opacity: 0; pointer-events: none; }
 .switch-track {
   position: absolute;
-  inset: 0;
+  left: 0;
+  right: 0;
+  top: 8px;
+  height: 28px;
   border-radius: var(--radius-full);
   background: #D9CEC6;
   cursor: pointer;
@@ -313,13 +318,14 @@
   color: var(--rose-dark);
   border-radius: var(--radius-full);
   padding: 4px 4px 4px 12px;
+  min-height: 44px;
   font-size: 13px;
   line-height: 18px;
   font-weight: 500;
 }
 .closed-chip button {
-  width: 22px;
-  height: 22px;
+  width: 36px;
+  height: 36px;
   border: 0;
   border-radius: 50%;
   background: rgba(166, 91, 100, 0.16);
@@ -327,7 +333,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1;
   transition: background-color 0.3s var(--ease);
 }

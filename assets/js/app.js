@@ -15,12 +15,38 @@
   /* Mobile menu */
   var menuToggle = $('.menu-toggle');
   var mobileMenu = $('#mobileMenu');
+  function menuFocusables() {
+    return [menuToggle].concat($$('a', mobileMenu));
+  }
+  function menuKeydown(e) {
+    if (mobileMenu.hidden) return;
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      closeMenu();
+      if (menuToggle) menuToggle.focus();
+      return;
+    }
+    if (e.key !== 'Tab') return;
+    var items = menuFocusables().filter(function (el) { return el && !el.disabled; });
+    if (!items.length) return;
+    var first = items[0];
+    var last = items[items.length - 1];
+    var activeIndex = items.indexOf(document.activeElement);
+    if (e.shiftKey && (activeIndex <= 0)) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && (activeIndex === items.length - 1 || activeIndex === -1)) {
+      e.preventDefault();
+      first.focus();
+    }
+  }
   function closeMenu() {
     if (!menuToggle || !mobileMenu) return;
     menuToggle.setAttribute('aria-expanded', 'false');
     menuToggle.setAttribute('aria-label', 'Открыть меню');
     mobileMenu.classList.remove('is-open');
     document.body.style.overflow = '';
+    document.removeEventListener('keydown', menuKeydown);
     window.setTimeout(function () {
       if (menuToggle.getAttribute('aria-expanded') === 'false') mobileMenu.hidden = true;
     }, 300);
@@ -31,7 +57,10 @@
     menuToggle.setAttribute('aria-label', 'Закрыть меню');
     mobileMenu.hidden = false;
     document.body.style.overflow = 'hidden';
+    document.addEventListener('keydown', menuKeydown);
     window.requestAnimationFrame(function () { mobileMenu.classList.add('is-open'); });
+    var firstLink = $('a', mobileMenu);
+    if (firstLink) firstLink.focus();
   }
   if (menuToggle && mobileMenu) {
     menuToggle.addEventListener('click', function () {
@@ -93,7 +122,7 @@
             wordObserver.unobserve(entry.target);
           }
         });
-      }, { rootMargin: '-30% 0px -45% 0px', threshold: 0.01 });
+      }, { rootMargin: '0px 0px -12% 0px', threshold: 0.01 });
       spans.forEach(function (s) { wordObserver.observe(s); });
     } else {
       spans.forEach(function (s) { s.classList.add('is-lit'); });
@@ -117,17 +146,25 @@
     lightboxImg.alt = img ? img.alt : '';
     lightboxCaption.textContent = btn.getAttribute('data-caption') || '';
   }
+  function setBackgroundInert(value) {
+    $$('.site-header, main, .site-footer, .mobile-cta').forEach(function (el) {
+      if (value) el.setAttribute('inert', '');
+      else el.removeAttribute('inert');
+    });
+  }
   function openLightbox(index) {
     lastFocused = document.activeElement;
     showImage(index);
     lightbox.hidden = false;
     document.body.style.overflow = 'hidden';
+    setBackgroundInert(true);
     window.requestAnimationFrame(function () { lightbox.classList.add('is-open'); });
     $('#lightboxClose').focus();
   }
   function closeLightbox() {
     lightbox.classList.remove('is-open');
     document.body.style.overflow = '';
+    setBackgroundInert(false);
     window.setTimeout(function () { lightbox.hidden = true; }, 250);
     if (lastFocused && lastFocused.focus) lastFocused.focus();
   }
@@ -146,6 +183,13 @@
       if (e.key === 'Escape') closeLightbox();
       if (e.key === 'ArrowLeft') showImage(currentImage - 1);
       if (e.key === 'ArrowRight') showImage(currentImage + 1);
+      if (e.key === 'Tab') {
+        var focusables = [$('#lightboxClose'), $('#lightboxPrev'), $('#lightboxNext')];
+        var idx = focusables.indexOf(document.activeElement);
+        e.preventDefault();
+        var next = (idx + (e.shiftKey ? -1 : 1) + focusables.length) % focusables.length;
+        focusables[next].focus();
+      }
     });
     var touchStartX = null;
     lightbox.addEventListener('touchstart', function (e) {
@@ -272,7 +316,6 @@
         btn.className = 'cal-day';
         btn.textContent = String(day);
         btn.setAttribute('data-date', iso);
-        btn.setAttribute('role', 'gridcell');
 
         var disabled = false;
         if (iso < today) disabled = true;
@@ -288,6 +331,7 @@
             state.date = iso;
             state.time = null;
             $('#errorStep2').hidden = true;
+            $('#errorStep2').textContent = 'Выберите дату и время.';
             renderCalendar();
             renderSlots();
           });
@@ -331,6 +375,7 @@
       btn.addEventListener('click', function () {
         state.time = slot;
         $('#errorStep2').hidden = true;
+        $('#errorStep2').textContent = 'Выберите дату и время.';
         renderSlots();
       });
       timeSlotsEl.appendChild(btn);
@@ -354,6 +399,15 @@
     el.innerHTML = html;
   }
 
+  function focusStep(step) {
+    var target = step === 4
+      ? $('.success-step .heading-4')
+      : $('.booking-step[data-step="' + step + '"] .step-title');
+    if (!target) return;
+    if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+    target.focus({ preventScroll: true });
+  }
+
   function goToStep(step) {
     state.step = step;
     $$('.booking-step', form).forEach(function (el) {
@@ -363,7 +417,10 @@
       el.hidden = step !== 4;
     });
     $('.steps').hidden = step === 4;
-    if (step === 4) return;
+    if (step === 4) {
+      focusStep(4);
+      return;
+    }
     $$('[data-step-indicator]').forEach(function (ind) {
       var n = Number(ind.getAttribute('data-step-indicator'));
       ind.classList.toggle('is-active', n === step);
@@ -393,6 +450,7 @@
         card.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
       }
     }
+    focusStep(step);
   }
 
   toStep2.addEventListener('click', function () {
@@ -527,12 +585,19 @@
       state.date = null;
       state.time = null;
     }
-    if (state.step === 1) renderServices();
+    if (state.step === 1) {
+      renderServices();
+      toStep2.disabled = !state.serviceId || vacation;
+    }
     if (state.step === 2) {
       renderCalendar();
       renderSlots();
     }
-    if (state.step === 1) toStep2.disabled = !state.serviceId || vacation;
+    if (state.step === 3 && vacation) {
+      $('#errorStep2').textContent = 'Мастер ушёл в отпуск, запись временно закрыта. Выберите другую дату после окончания отпуска.';
+      goToStep(2);
+      $('#errorStep2').hidden = false;
+    }
   }
   window.addEventListener('storage', function (e) {
     if (e.key === Store.STORAGE_KEY) refreshFromStore();

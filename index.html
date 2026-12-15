@@ -9,7 +9,8 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="AIZA LASH — наращивание ресниц в Кокшетау">
   <meta property="og:description" content="Выразительный взгляд без грамма косметики. Цены от 10 000 ₸, запись онлайн.">
-  <meta property="og:image" content="assets/img/hero.webp">
+  <meta property="og:url" content="https://tleukhanov.me/aiza_lash_kokshe_example/">
+  <meta property="og:image" content="https://tleukhanov.me/aiza_lash_kokshe_example/assets/img/hero.webp">
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
   <link rel="preload" href="assets/fonts/manrope-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/manrope-600-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
@@ -19,7 +20,7 @@
   <a class="skip-link" href="#main">Перейти к содержанию</a>
 
   <header class="site-header">
-    <div class="nav-pill" aria-label="Основная навигация">
+    <div class="nav-pill">
       <a class="brand" href="#top" aria-label="AIZA LASH, на главную">
         <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 20c6 2 14 1 22-6M7 24c5 1 11 0 17-4M17 25c4 0 8-1 11-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
         <span>AIZA LASH</span>
@@ -130,7 +131,7 @@
         </div>
 
         <div class="price-list" id="priceList">
-          <article class="price-row price-row-main" data-service="classic">
+          <article class="price-row" data-service="classic">
             <div class="price-info">
               <h3 class="title-2">Классика</h3>
               <p class="caption-2">Естественный эффект, ресницы по одной</p>
@@ -141,7 +142,7 @@
             </div>
           </article>
 
-          <article class="price-row price-row-main" data-service="wet">
+          <article class="price-row" data-service="wet">
             <div class="price-info">
               <h3 class="title-2">Мокрый эффект</h3>
               <p class="caption-2">Глянцевый выразительный взгляд</p>
@@ -152,7 +153,7 @@
             </div>
           </article>
 
-          <article class="price-row price-row-main" data-service="2d">
+          <article class="price-row" data-service="2d">
             <div class="price-info">
               <h3 class="title-2">Объём 2D, 3D, 4D</h3>
               <p class="caption-2">Плотность и выразительность на каждый день</p>
@@ -163,7 +164,7 @@
             </div>
           </article>
 
-          <article class="price-row price-row-main" data-service="5d">
+          <article class="price-row" data-service="5d">
             <div class="price-info">
               <h3 class="title-2">Объём 5D–8D</h3>
               <p class="caption-2">Максимально густой и яркий эффект</p>
@@ -174,7 +175,7 @@
             </div>
           </article>
 
-          <article class="price-row price-row-main" data-service="effects">
+          <article class="price-row" data-service="effects">
             <div class="price-info">
               <h3 class="title-2">Дополнительные эффекты</h3>
               <p class="caption-2">Лучики, Кайли, стрелка, аниме, американка</p>
@@ -185,7 +186,7 @@
             </div>
           </article>
 
-          <article class="price-row price-row-main" data-service="correction">
+          <article class="price-row" data-service="correction">
             <div class="price-info">
               <h3 class="title-2">Коррекция</h3>
               <p class="caption-2">До 2–2,5 недель после наращивания</p>
@@ -219,7 +220,7 @@
           <button class="gallery-item" type="button" data-lightbox="assets/img/work-01.webp" data-caption="Крупный план: объёмное наращивание">
             <img src="assets/img/work-01.webp" width="421" height="268" loading="lazy" alt="Крупный план глаз с объёмным наращиванием ресниц">
           </button>
-          <button class="gallery-item gallery-item-tall" type="button" data-lightbox="assets/img/work-02.webp" data-caption="Работа мастера: выразительный объём">
+          <button class="gallery-item" type="button" data-lightbox="assets/img/work-02.webp" data-caption="Работа мастера: выразительный объём">
             <img src="assets/img/work-02.webp" width="480" height="640" loading="lazy" alt="Клиентка с объёмным наращиванием ресниц">
           </button>
           <button class="gallery-item" type="button" data-lightbox="assets/img/work-03.webp" data-caption="Работа мастера: естественная густота">
@@ -293,7 +294,7 @@
                 <div class="calendar-grid calendar-weekdays" aria-hidden="true">
                   <span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span>
                 </div>
-                <div class="calendar-grid" id="calDays" role="grid" aria-label="Календарь"></div>
+                <div class="calendar-grid" id="calDays" role="group" aria-label="Календарь"></div>
               </div>
               <div class="time-block">
                 <p class="caption-1" id="timeLabel">Выберите дату, чтобы увидеть свободное время</p>
@@ -338,9 +339,9 @@
             <div class="success-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </div>
-            <h3 class="heading-4">Заявка отправлена</h3>
+            <h3 class="heading-4" tabindex="-1">Заявка отправлена</h3>
             <p class="body-6">Запись ожидает подтверждения мастера. После одобрения время закрепится за вами.</p>
-            <div class="booking-summary" id="successSummary"></div>
+            <div class="booking-summary" id="successSummary" role="status" aria-live="polite"></div>
             <p class="caption-3 demo-note">Демо-режим: заявка сохранена только в этом браузере. В рабочей версии она приходит мастеру в Telegram.</p>
             <div class="success-actions">
               <a class="btn btn-primary" id="successAdminLink" href="admin-demo.html">Открыть демо-админку</a>

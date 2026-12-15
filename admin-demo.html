@@ -29,6 +29,7 @@
   </header>
 
   <main id="adminMain" class="container admin-main">
+    <h1 class="sr-only">AIZA LASH — демо-админка мастера</h1>
     <div class="admin-note">
       <strong>Демо-режим.</strong> Данные хранятся только в вашем браузере и не отправляются в Telegram. Заявка с сайта появится здесь, во вкладке «Новые». В рабочей версии эти же кнопки будут приходить в настоящий Telegram-бот.
     </div>
@@ -48,13 +49,13 @@
         </div>
 
         <div class="chat-tabs" role="tablist" aria-label="Фильтр заявок">
-          <button class="chat-tab is-active" type="button" role="tab" data-filter="all" aria-selected="true">Все <span class="tab-count" data-count="all">0</span></button>
-          <button class="chat-tab" type="button" role="tab" data-filter="pending" aria-selected="false">Новые <span class="tab-count" data-count="pending">0</span></button>
-          <button class="chat-tab" type="button" role="tab" data-filter="confirmed" aria-selected="false">Подтверждённые <span class="tab-count" data-count="confirmed">0</span></button>
-          <button class="chat-tab" type="button" role="tab" data-filter="declined" aria-selected="false">Отклонённые <span class="tab-count" data-count="declined">0</span></button>
+          <button class="chat-tab is-active" type="button" role="tab" id="tab-all" aria-controls="chatFeed" data-filter="all" aria-selected="true">Все <span class="tab-count" data-count="all">0</span></button>
+          <button class="chat-tab" type="button" role="tab" id="tab-pending" aria-controls="chatFeed" data-filter="pending" aria-selected="false">Новые <span class="tab-count" data-count="pending">0</span></button>
+          <button class="chat-tab" type="button" role="tab" id="tab-confirmed" aria-controls="chatFeed" data-filter="confirmed" aria-selected="false">Подтверждённые <span class="tab-count" data-count="confirmed">0</span></button>
+          <button class="chat-tab" type="button" role="tab" id="tab-declined" aria-controls="chatFeed" data-filter="declined" aria-selected="false">Отклонённые <span class="tab-count" data-count="declined">0</span></button>
         </div>
 
-        <div class="chat-feed" id="chatFeed" aria-live="polite"></div>
+        <div class="chat-feed" id="chatFeed" role="tabpanel" aria-label="Лента заявок" aria-live="polite" tabindex="-1"></div>
       </section>
 
       <!-- Controls -->

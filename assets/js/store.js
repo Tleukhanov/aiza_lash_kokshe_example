@@ -120,6 +120,7 @@
     if (!state || typeof state !== 'object') return createSeedState();
     if (!Array.isArray(state.bookings)) state.bookings = [];
     if (!Array.isArray(state.closedDates)) state.closedDates = [];
+    state.closedDates = state.closedDates.filter(function (d) { return d >= todayISO(); });
     state.vacation = !!state.vacation;
     if (!state.seeded) {
       var seed = createSeedState();
@@ -194,10 +195,23 @@
     return times;
   }
 
+  function isSlotPast(iso, time) {
+    var today = todayISO();
+    if (iso < today) return true;
+    if (iso > today) return false;
+    var now = new Date();
+    var nowMinutes = now.getHours() * 60 + now.getMinutes();
+    var parts = String(time).split(':');
+    var slotMinutes = Number(parts[0]) * 60 + Number(parts[1] || 0);
+    return slotMinutes <= nowMinutes;
+  }
+
   function getAvailableSlots(iso, ignoreId) {
     if (!canBookDate(iso)) return [];
     var busy = busyTimes(iso, ignoreId);
-    return SLOTS.filter(function (t) { return busy.indexOf(t) === -1; });
+    return SLOTS.filter(function (t) {
+      return busy.indexOf(t) === -1 && !isSlotPast(iso, t);
+    });
   }
 
   function createBooking(data) {
@@ -278,6 +292,7 @@
     isPast: isPast,
     canBookDate: canBookDate,
     busyTimes: busyTimes,
+    isSlotPast: isSlotPast,
     getAvailableSlots: getAvailableSlots,
     createBooking: createBooking,
     updateBooking: updateBooking,
